@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pizzaria Tarumã | Delivery de Pizza em São Paulo</title>
+<meta name="description" content="Pizzas recheadas, ingredientes de qualidade e delivery rápido na Vila Pierina."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#9B1A1A;--red2:#B52020;--black:#0D0D0D;--soft:#161616;--white:#F9F9F9;--yellow:#F5C518;--gray:#888;--border:rgba(255,255,255,0.07);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+h1,h2,h3{font-family:'Playfair Display',serif;}
+a{text-decoration:none;color:inherit;}
+img{display:block;width:100%;object-fit:cover;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(13,13,13,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;}
+.logo span{color:var(--red2);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:.875rem;font-weight:500;color:#bbb;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.btn-nav{background:var(--red);color:#fff;padding:10px 18px;border-radius:8px;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:7px;transition:background .2s;white-space:nowrap;}
+.btn-nav:hover{background:var(--red2);}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hbg span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;}
+.mob-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:199;background:var(--soft);border-bottom:1px solid var(--border);padding:20px 28px;flex-direction:column;gap:16px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:1rem;color:#ccc;padding:8px 0;border-bottom:1px solid var(--border);}
+.mob-menu .btn-nav{margin-top:6px;justify-content:center;}
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,13,.5) 0%,rgba(13,13,13,.72) 55%,rgba(13,13,13,1) 100%),url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600&q=80') center/cover no-repeat;}
+.hero-inner{position:relative;z-index:1;max-width:700px;padding:0 24px;}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(155,26,26,.25);border:1px solid rgba(181,32,32,.4);color:#FCA5A5;font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:22px;letter-spacing:.5px;}
+.hero h1{font-size:clamp(2.2rem,6.5vw,3.8rem);font-weight:900;line-height:1.1;margin-bottom:18px;}
+.hero h1 em{color:var(--yellow);font-style:normal;}
+.hero p{font-size:clamp(.95rem,2.2vw,1.15rem);color:#bbb;font-weight:300;line-height:1.6;margin-bottom:34px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-p{background:var(--red);color:#fff;padding:14px 26px;border-radius:10px;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:background .2s,transform .15s;}
+.btn-p:hover{background:var(--red2);transform:translateY(-2px);}
+.btn-o{border:1.5px solid rgba(255,255,255,.3);color:#fff;padding:14px 26px;border-radius:10px;font-size:.92rem;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,transform .15s;}
+.btn-o:hover{border-color:#fff;transform:translateY(-2px);}
+.hero-stats{position:relative;z-index:1;display:flex;justify-content:center;gap:40px;padding:50px 0 70px;flex-wrap:wrap;}
+.stat strong{display:block;font-size:1.5rem;font-weight:700;color:var(--yellow);}
+.stat span{font-size:.78rem;color:var(--gray);}
+.wrap{max-width:1100px;margin:0 auto;padding:80px 24px;}
+.label{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red2);margin-bottom:8px;}
+.sec-title{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;line-height:1.15;margin-bottom:6px;}
+.sec-sub{color:var(--gray);font-size:.92rem;margin-bottom:44px;}
+.divider{width:44px;height:3px;background:var(--red);border-radius:2px;margin-bottom:10px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:18px;}
+.card{background:var(--soft);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s;}
+.card:hover{transform:translateY(-4px);border-color:rgba(155,26,26,.4);}
+.card img{aspect-ratio:4/3;}
+.cbody{padding:14px;}
+.cbody h3{font-size:.95rem;font-weight:700;margin-bottom:3px;}
+.cbody p{font-size:.78rem;color:var(--gray);line-height:1.4;margin-bottom:12px;}
+.cfoot{display:flex;align-items:center;justify-content:space-between;}
+.price{font-size:1rem;font-weight:700;color:var(--yellow);}
+.btn-pd{background:var(--red);color:#fff;border:none;cursor:pointer;padding:8px 14px;border-radius:8px;font-size:.76rem;font-weight:600;font-family:'DM Sans',sans-serif;transition:background .2s;}
+.btn-pd:hover{background:var(--red2);}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;}
+.tab{padding:9px 20px;border-radius:999px;font-size:.83rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:#888;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.tab.active,.tab:hover{background:var(--red);color:#fff;border-color:var(--red);}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.mitem{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:14px;transition:border-color .2s;}
+.mitem:hover{border-color:rgba(155,26,26,.35);}
+.mitem img{width:86px;height:86px;border-radius:10px;flex-shrink:0;}
+.minfo{flex:1;}
+.minfo h3{font-size:.92rem;font-weight:700;margin-bottom:3px;}
+.minfo p{font-size:.76rem;color:var(--gray);line-height:1.4;margin-bottom:10px;}
+.mbot{display:flex;justify-content:space-between;align-items:center;}
+.promos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;}
+.promo{background:var(--black);border:1px solid var(--border);border-radius:16px;padding:26px;position:relative;overflow:hidden;}
+.promo::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);}
+.promo-icon{font-size:2rem;margin-bottom:10px;}
+.promo h3{font-size:1.1rem;font-weight:700;margin-bottom:6px;}
+.promo p{font-size:.83rem;color:var(--gray);line-height:1.5;margin-bottom:12px;}
+.ptag{display:inline-block;background:rgba(155,26,26,.2);border:1px solid rgba(155,26,26,.4);color:#FCA5A5;font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:999px;}
+.rating-box{display:inline-flex;align-items:center;gap:18px;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:20px 26px;margin-bottom:38px;}
+.big-n{font-size:3.2rem;font-weight:900;font-family:'Playfair Display',serif;line-height:1;}
+.rinfo strong{display:block;color:var(--yellow);font-size:.9rem;}
+.rinfo span{font-size:.78rem;color:var(--gray);}
+.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.rev{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:18px;}
+.stars{color:var(--yellow);font-size:.88rem;margin-bottom:8px;}
+.rev p{font-size:.85rem;color:#ccc;line-height:1.5;margin-bottom:12px;}
+.rev-name{font-size:.76rem;color:var(--gray);}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.info-list{display:flex;flex-direction:column;gap:18px;}
+.iitem{display:flex;gap:14px;align-items:flex-start;}
+.iicon{width:40px;height:40px;background:rgba(155,26,26,.15);border:1px solid rgba(155,26,26,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.itext strong{display:block;font-size:.88rem;font-weight:600;margin-bottom:2px;}
+.itext span{font-size:.82rem;color:var(--gray);line-height:1.4;}
+.map-box{border-radius:14px;overflow:hidden;border:1px solid var(--border);}
+.map-box iframe{width:100%;height:280px;border:none;}
+.btn-rota{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;padding:13px;border-radius:0 0 14px 14px;font-size:.88rem;font-weight:600;transition:background .2s;}
+.btn-rota:hover{background:var(--red2);}
+.pagamentos{margin-top:28px;}
+.pagamentos h4{font-size:.82rem;font-weight:600;color:var(--gray);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;}
+.pag-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.ptag2{background:var(--soft);border:1px solid var(--border);font-size:.75rem;color:#ccc;padding:5px 12px;border-radius:999px;}
+footer{background:var(--soft);border-top:1px solid var(--border);padding:40px 28px 24px;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;margin-bottom:32px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;}
+.footer-logo span{color:var(--red2);}
+.footer-logo p{font-size:.8rem;color:var(--gray);font-family:'DM Sans',sans-serif;font-weight:400;margin-top:4px;}
+.socials{display:flex;gap:10px;}
+.social-btn{width:38px;height:38px;background:var(--black);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:border-color .2s;}
+.social-btn:hover{border-color:var(--red2);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.footer-bottom span{font-size:.76rem;color:var(--gray);}
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:300;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:13px 18px;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s;}
+.wa-float:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(37,211,102,.45);}
+.wa-float svg{width:22px;height:22px;}
+@media(max-width:768px){
+  .nav-links,.btn-nav{display:none;}
+  .hbg{display:flex;}
+  .contato-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:24px;}
+  .footer-top{flex-direction:column;}
+}
+@media(max-width:520px){
+  .cards{grid-template-columns:1fr 1fr;}
+  .wrap{padding:60px 16px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Pizzaria <span>Tarumã</span></div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#cardapio">Cardápio</a></li>
+    <li><a href="#promocoes">Promoções</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="btn-nav" href="https://wa.me/551120230676?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+fazer+um+pedido." target="_blank">
+    💬 Pedir no WhatsApp
+  </a>
+  <div class="hbg" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#inicio" onclick="toggleMenu()">Início</a>
+  <a href="#cardapio" onclick="toggleMenu()">Cardápio</a>
+  <a href="#promocoes" onclick="toggleMenu()">Promoções</a>
+  <a href="#contato" onclick="toggleMenu()">Contato</a>
+  <a class="btn-nav" href="https://wa.me/551120230676?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+fazer+um+pedido." target="_blank">💬 Pedir no WhatsApp</a>
+</div>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="badge">⭐ 4.3 · 512 avaliações · Vila Pierina</div>
+    <h1>A pizza mais <em>recheada</em><br>da Vila Pierina</h1>
+    <p>Delivery rápido, pizzas saborosas e ingredientes de qualidade.</p>
+    <div class="hero-btns">
+      <a class="btn-p" href="#cardapio">📋 Ver Cardápio</a>
+      <a class="btn-o" href="https://wa.me/551120230676?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+fazer+um+pedido." target="_blank">💬 Pedir Agora</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>4.3★</strong><span>Avaliação</span></div>
+    <div class="stat"><strong>512</strong><span>Avaliações</span></div>
+    <div class="stat"><strong>R$40–60</strong><span>Faixa de preço</span></div>
+    <div class="stat"><strong>Até 00:00</strong><span>Horário</span></div>
+  </div>
+</section>
+
+<!-- MAIS PEDIDAS -->
+<div style="background:var(--black)">
+<div class="wrap">
+  <div class="label">⭐ Destaques</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Mais Pedidas</h2>
+  <p class="sec-sub">As favoritas dos nossos clientes, pedido após pedido.</p>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80" alt="Calabresa"/>
+      <div class="cbody">
+        <h3>Calabresa</h3>
+        <p>Mussarela, calabresa fatiada, cebola e azeitona.</p>
+        <div class="cfoot"><span class="price">R$ 42,00</span><button class="btn-pd" onclick="pedir('Calabresa')">Pedir</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80" alt="Frango com Catupiry"/>
+      <div class="cbody">
+        <h3>Frango c/ Catupiry</h3>
+        <p>Frango desfiado, catupiry cremoso e milho.</p>
+        <div class="cfoot"><span class="price">R$ 48,00</span><button class="btn-pd" onclick="pedir('Frango com Catupiry')">Pedir</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Portuguesa"/>
+      <div class="cbody">
+        <h3>Portuguesa</h3>
+        <p>Presunto, ovo, cebola, azeitona e pimentão.</p>
+        <div class="cfoot"><span class="price">R$ 46,00</span><button class="btn-pd" onclick="pedir('Portuguesa')">Pedir</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Mussarela"/>
+      <div class="cbody">
+        <h3>Mussarela</h3>
+        <p>Molho especial, mussarela abundante e manjericão.</p>
+        <div class="cfoot"><span class="price">R$ 40,00</span><button class="btn-pd" onclick="pedir('Mussarela')">Pedir</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=400&q=80" alt="Sonho de Valsa"/>
+      <div class="cbody">
+        <h3>Sonho de Valsa</h3>
+        <p>Chocolate, creme de avelã e bombons Sonho de Valsa.</p>
+        <div class="cfoot"><span class="price">R$ 52,00</span><button class="btn-pd" onclick="pedir('Sonho de Valsa')">Pedir</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CARDÁPIO -->
+<div id="cardapio" style="background:var(--soft)">
+<div class="wrap" style="padding-top:60px">
+  <div class="label">🍕 Menu completo</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Cardápio</h2>
+  <p class="sec-sub">Escolha sua favorita e peça agora.</p>
+  <div class="tabs">
+    <button class="tab active" onclick="filterTab(this,'salgadas')">🍕 Pizzas Salgadas</button>
+    <button class="tab" onclick="filterTab(this,'doces')">🍫 Pizzas Doces</button>
+    <button class="tab" onclick="filterTab(this,'bebidas')">🥤 Bebidas</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=200&q=80" alt="Calabresa"/>
+      <div class="minfo"><h3>Calabresa</h3><p>Mussarela, calabresa fatiada, cebola e azeitona.</p><div class="mbot"><span class="price">R$ 42,00</span><button class="btn-pd" onclick="pedir('Calabresa')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=200&q=80" alt="Frango"/>
+      <div class="minfo"><h3>Frango c/ Catupiry</h3><p>Frango desfiado, catupiry cremoso e milho.</p><div class="mbot"><span class="price">R$ 48,00</span><button class="btn-pd" onclick="pedir('Frango com Catupiry')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&q=80" alt="Portuguesa"/>
+      <div class="minfo"><h3>Portuguesa</h3><p>Presunto, ovo, cebola, azeitona e pimentão.</p><div class="mbot"><span class="price">R$ 46,00</span><button class="btn-pd" onclick="pedir('Portuguesa')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200&q=80" alt="Mussarela"/>
+      <div class="minfo"><h3>Mussarela</h3><p>Molho especial da casa, mussarela e manjericão fresco.</p><div class="mbot"><span class="price">R$ 40,00</span><button class="btn-pd" onclick="pedir('Mussarela')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=200&q=80" alt="4 Queijos"/>
+      <div class="minfo"><h3>4 Queijos</h3><p>Mussarela, parmesão, provolone e catupiry.</p><div class="mbot"><span class="price">R$ 50,00</span><button class="btn-pd" onclick="pedir('4 Queijos')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=200&q=80" alt="Margherita"/>
+      <div class="minfo"><h3>Margherita</h3><p>Tomate fresco, mussarela de búfala e manjericão.</p><div class="mbot"><span class="price">R$ 52,00</span><button class="btn-pd" onclick="pedir('Margherita')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1528137871618-79d2761e3fd5?w=200&q=80" alt="Atum"/>
+      <div class="minfo"><h3>Atum</h3><p>Atum, cebola, azeitona e mussarela.</p><div class="mbot"><span class="price">R$ 46,00</span><button class="btn-pd" onclick="pedir('Atum')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="salgadas">
+      <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=200&q=80" alt="Pepperoni"/>
+      <div class="minfo"><h3>Pepperoni</h3><p>Mussarela e pepperoni generoso no molho especial.</p><div class="mbot"><span class="price">R$ 54,00</span><button class="btn-pd" onclick="pedir('Pepperoni')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="doces" style="display:none">
+      <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=200&q=80" alt="Sonho de Valsa"/>
+      <div class="minfo"><h3>Sonho de Valsa</h3><p>Chocolate ao leite, creme de avelã e bombons.</p><div class="mbot"><span class="price">R$ 52,00</span><button class="btn-pd" onclick="pedir('Sonho de Valsa')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="doces" style="display:none">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=200&q=80" alt="Romeu e Julieta"/>
+      <div class="minfo"><h3>Romeu e Julieta</h3><p>Mussarela, goiabada e queijo minas.</p><div class="mbot"><span class="price">R$ 48,00</span><button class="btn-pd" onclick="pedir('Romeu e Julieta')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="doces" style="display:none">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&q=80" alt="Nutella"/>
+      <div class="minfo"><h3>Nutella c/ Morango</h3><p>Nutella, morangos frescos e leite condensado.</p><div class="mbot"><span class="price">R$ 56,00</span><button class="btn-pd" onclick="pedir('Nutella com Morango')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="doces" style="display:none">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200&q=80" alt="Banana"/>
+      <div class="minfo"><h3>Banana c/ Canela</h3><p>Banana, canela, açúcar e leite condensado.</p><div class="mbot"><span class="price">R$ 44,00</span><button class="btn-pd" onclick="pedir('Banana com Canela')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="bebidas" style="display:none">
+      <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=200&q=80" alt="Coca-Cola"/>
+      <div class="minfo"><h3>Coca-Cola 2L</h3><p>Geladinha, perfeita para acompanhar sua pizza.</p><div class="mbot"><span class="price">R$ 12,00</span><button class="btn-pd" onclick="pedir('Coca-Cola 2L')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="bebidas" style="display:none">
+      <img src="https://images.unsplash.com/photo-1581006852262-e4307cf6283a?w=200&q=80" alt="Suco"/>
+      <div class="minfo"><h3>Suco Natural 500ml</h3><p>Laranja, limão ou maracujá. Feito na hora.</p><div class="mbot"><span class="price">R$ 9,00</span><button class="btn-pd" onclick="pedir('Suco Natural')">Pedir</button></div></div>
+    </div>
+    <div class="mitem" data-cat="bebidas" style="display:none">
+      <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80" alt="Água"/>
+      <div class="minfo"><h3>Água Mineral 500ml</h3><p>Com ou sem gás.</p><div class="mbot"><span class="price">R$ 5,00</span><button class="btn-pd" onclick="pedir('Água Mineral')">Pedir</button></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PROMOÇÕES -->
+<div id="promocoes" style="background:var(--black)">
+<div class="wrap" style="padding-top:60px">
+  <div class="label">🔥 Ofertas</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Promoções</h2>
+  <p class="sec-sub">Aproveite nossas ofertas especiais.</p>
+  <div class="promos">
+    <div class="promo">
+      <div class="promo-icon">🍕</div>
+      <h3>Terça em Dobro</h3>
+      <p>Toda terça-feira, peça uma pizza grande e ganhe outra do mesmo sabor ou de valor igual.</p>
+      <span class="ptag">Toda terça</span>
+    </div>
+    <div class="promo">
+      <div class="promo-icon">🥤</div>
+      <h3>Refri Grátis</h3>
+      <p>Pedidos acima de R$ 80 ganham uma Coca-Cola 2L grátis, geladinha e entregue junto.</p>
+      <span class="ptag">Acima de R$ 80</span>
+    </div>
+    <div class="promo">
+      <div class="promo-icon">🛵</div>
+      <h3>Frete Grátis</h3>
+      <p>Entrega sem custo para pedidos acima de R$ 60 em um raio de até 3 km da pizzaria.</p>
+      <span class="ptag">Acima de R$ 60</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- AVALIAÇÕES -->
+<div style="background:var(--soft)">
+<div class="wrap" style="padding-top:60px">
+  <div class="label">💬 O que dizem</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Avaliações</h2>
+  <p class="sec-sub">Baseado em feedbacks reais dos nossos clientes.</p>
+  <div class="rating-box">
+    <div class="big-n">4.3</div>
+    <div class="rinfo">
+      <div class="stars">★★★★☆</div>
+      <strong>Muito bom</strong>
+      <span>512 avaliações no Google</span>
+    </div>
+  </div>
+  <div class="reviews">
+    <div class="rev"><div class="stars">★★★★★</div><p>Pizza muito recheada e saborosa. Uma das melhores da região sem dúvida.</p><span class="rev-name">— Marcos S.</span></div>
+    <div class="rev"><div class="stars">★★★★☆</div><p>Atendimento bom e pizza ótima, mas às vezes a entrega demora um pouco mais que o esperado.</p><span class="rev-name">— Ana Paula R.</span></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>Ingredientes de qualidade, massa bem feita e recheio generoso. Recomendo!</p><span class="rev-name">— Carlos M.</span></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>Melhor pizza do bairro. Já peço toda semana e nunca me decepcionou.</p><span class="rev-name">— Juliana F.</span></div>
+  </div>
+</div>
+</div>
+
+<!-- CONTATO -->
+<div id="contato" style="background:var(--black)">
+<div class="wrap" style="padding-top:60px">
+  <div class="label">📍 Onde estamos</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Contato</h2>
+  <p class="sec-sub">Venha nos visitar ou peça pelo delivery.</p>
+  <div class="contato-grid">
+    <div>
+      <div class="info-list">
+        <div class="iitem"><div class="iicon">📍</div><div class="itext"><strong>Endereço</strong><span>Av. Tarumã, 364 - Vila Pierina, São Paulo - SP, 03733-000</span></div></div>
+        <div class="iitem"><div class="iicon">📞</div><div class="itext"><strong>Telefone</strong><span><a href="tel:+551120230676" style="color:#ccc">(11) 2023-0676</a></span></div></div>
+        <div class="iitem"><div class="iicon">🕐</div><div class="itext"><strong>Horário</strong><span>Todos os dias · Aberto até 00:00</span></div></div>
+        <div class="iitem"><div class="iicon">🛵</div><div class="itext"><strong>Serviços</strong><span>Delivery · Retirada no local · Entrega sem contato</span></div></div>
+      </div>
+      <div class="pagamentos">
+        <h4>Formas de pagamento</h4>
+        <div class="pag-tags">
+          <span class="ptag2">Crédito</span><span class="ptag2">Débito</span><span class="ptag2">Vale Refeição</span><span class="ptag2">VR</span><span class="ptag2">Ticket</span><span class="ptag2">NFC</span><span class="ptag2">Pix</span>
+        </div>
+      </div>
+    </div>
+    <div class="map-box">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.!2d-46.556!3d-23.544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5a2b2ed7f3a1%3A0x0!2sAv.+Tarum%C3%A3%2C+364+-+Vila+Pierina!5e0!3m2!1spt-BR!2sbr!4v1" allowfullscreen loading="lazy"></iframe>
+      <a class="btn-rota" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Tarumã+364+Vila+Pierina+São+Paulo" target="_blank">🗺️ Traçar Rota</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">Pizzaria <span>Tarumã</span><p>Aberto todos os dias até 00:00</p></div>
+      <div class="socials">
+        <a class="social-btn" href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+        <a class="social-btn" href="https://wa.me/551120230676?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+fazer+um+pedido." target="_blank" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Av. Tarumã, 364 · Vila Pierina · São Paulo - SP</span>
+      <span>© 2025 Pizzaria Tarumã. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/551120230676?text=Ol%C3%A1%2C+vim+pelo+site+e+gostaria+de+fazer+um+pedido." target="_blank">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Pedir no WhatsApp
+</a>
+
+<script>
+function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open');}
+function filterTab(el,cat){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.mitem').forEach(i=>{
+    i.style.display=i.dataset.cat===cat?'flex':'none';
+  });
+}
+function pedir(nome){
+  const msg=encodeURIComponent('Olá, vim pelo site e gostaria de pedir: '+nome+'.');
+  window.open('https://wa.me/551120230676?text='+msg,'_blank');
+}
+</script>
+</body>
+</html>
